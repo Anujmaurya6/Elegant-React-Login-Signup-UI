@@ -1,11 +1,17 @@
-import React from 'react'
-import Card from './Component/Card'
-const App = () => {
+import { useState, useCallback } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+  
+
+  const increment = useCallback(() => {
+    setCount(count + 1);
+  }, [count]); 
+
   return (
     <div>
-      <Card/>
+      <h1>Count: {count}</h1>
+      <button onClick={increment}>+</button>
     </div>
-  )
+  );
 }
-
-export default App
